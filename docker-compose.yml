@@ -21,6 +21,6 @@ services:
       target: prod
     container_name: nextjs-prod
     ports:
-      - "3001:3000"
+      - "3333:3000"
     restart: unless-stopped
     profiles: ["prod"]
