@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    container_name: nextjs-dev
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_TELEMETRY_DISABLED=1
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
+
+  web-prod:
+    build:
+      context: .
+      target: prod
+    container_name: nextjs-prod
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
+    profiles: ["prod"]
